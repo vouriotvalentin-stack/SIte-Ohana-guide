@@ -2499,6 +2499,29 @@ img {
     width: 100%;
 }
 
+.cta-reassurance {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    /* Safe wrapping for small mobiles */
+    gap: 20px;
+    font-size: 0.85rem;
+    color: var(--zinc);
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .cta-split-content {
+        padding: 40px 24px;
+        /* More breathing room for content on small screens */
+    }
+
+    .cta-reassurance {
+        gap: 12px;
+        /* Tighter gap on mobile */
+    }
+}
+
 
 
 
