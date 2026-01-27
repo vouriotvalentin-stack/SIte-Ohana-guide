@@ -2357,7 +2357,8 @@ img {
    NEW NARRATIVE CTA STYLES (SPLIT SCREEN)
    ========================================== */
 .cta-section {
-    padding: 0; /* Full bleed potential */
+    padding: 0;
+    /* Full bleed potential */
     background: var(--cream);
     overflow: hidden;
 }
@@ -2370,7 +2371,8 @@ img {
     box-shadow: var(--shadow-xl);
     border-radius: 0;
     overflow: hidden;
-    margin: 60px 0 120px; /* Spacing from previous section */
+    margin: 60px 0 120px;
+    /* Spacing from previous section */
 }
 
 @media (min-width: 992px) {
@@ -2378,7 +2380,8 @@ img {
         flex-direction: row;
         border-radius: 32px;
         margin: 120px auto;
-        max-width: 1200px; /* Container width */
+        max-width: 1200px;
+        /* Container width */
     }
 }
 
@@ -2387,6 +2390,33 @@ img {
     flex: 1;
     position: relative;
     min-height: 400px;
+}
+
+/* Gradient Fade Effect */
+.cta-split-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 25%;
+    /* Fade over 25% of the image width */
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--white));
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Mobile Gradient (Bottom up) */
+@media (max-width: 991px) {
+    .cta-split-image::after {
+        width: 100%;
+        height: 25%;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--white));
+    }
 }
 
 .cta-split-image img {
@@ -2407,6 +2437,9 @@ img {
     flex-direction: column;
     justify-content: center;
     background: var(--white);
+    position: relative;
+    z-index: 5;
+    /* Above gradient */
 }
 
 @media (min-width: 992px) {
@@ -2428,7 +2461,8 @@ img {
 }
 
 .cta-split-title {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-heading);
+    /* Back to Montserrat Brand */
     font-size: clamp(2rem, 3vw, 2.5rem);
     color: var(--anthracite);
     line-height: 1.2;
@@ -2446,25 +2480,27 @@ img {
     color: var(--anthracite);
     font-weight: 600;
     display: block;
-    margin-top: 16px; 
+    margin-top: 16px;
     font-size: 1.1em;
 }
 
 .cta-split-action {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Default align */
 }
-    /* Option A: L'Écrin Prestige */
-    background: var(--white);
-    border-radius: 24px;
-    /* Consistent with other cards */
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-    /* Levitation effect */
-    border: 1px solid rgba(0, 0, 0, 0.03);
-    /* Subtle border */
-    position: relative;
-    z-index: 1;
-    /* Ensure it sits above potential overlaps */
+
+.cta-split-action .btn {
+    text-align: center;
+    justify-content: center;
+    /* Center text in flex button */
+    width: 100%;
 }
+
+
+
 
 .cta-content-top {
     margin-bottom: 32px;
