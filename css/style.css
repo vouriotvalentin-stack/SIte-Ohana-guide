@@ -3906,7 +3906,8 @@ img {
     }
 
     .modal-close {
-        top: -45px;
+        top: 15px;
+        left: 15px;
     }
 }
 
