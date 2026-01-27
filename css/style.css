@@ -2214,11 +2214,12 @@ img {
 /* Floating Proof Image (Clean & Compact) */
 .story-proof-image-wrapper {
     position: absolute;
-    bottom: -40px;
-    right: -40px;
-    /* Shift out more to accommodate larger size */
-    width: 200px;
-    /* Increased from 170px */
+    bottom: -50px;
+    /* Lower to balance height */
+    right: -50px;
+    /* Shift out more */
+    width: 240px;
+    /* Increased from 200px */
     /* Smaller footprint */
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
@@ -2333,12 +2334,12 @@ img {
         right: auto;
         margin-top: -50px;
         /* Pull up to overlap main image */
-        margin-right: -20px;
+        margin-right: -25px;
         /* Shift right slightly for dynamic look */
         align-self: center;
         transform: rotate(-3deg);
-        width: 170px;
-        /* Increased from 150px */
+        width: 190px;
+        /* Increased from 170px */
         z-index: 10;
         /* Above main image */
     }
