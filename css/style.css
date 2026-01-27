@@ -2247,25 +2247,25 @@ img {
     right: 160px;
     /* To the left of the proof image */
     width: 240px;
-    z-index: 4;
+    z-index: 20;
     pointer-events: none;
 }
 
 .annotation-text {
     font-family: var(--font-body);
     /* Branding consistency */
-    /* Handwriting font if available, else standard */
     font-size: 0.95rem;
     color: var(--anthracite);
-    line-height: 1.4;
+    line-height: 1.5;
     text-align: right;
     font-style: italic;
+    font-weight: 500;
     margin-bottom: 5px;
-    background: rgba(255, 255, 255, 0.9);
-    /* Slight backdrop for readability if overlap */
-    padding: 8px;
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px;
+    border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .annotation-text strong {
@@ -2276,9 +2276,10 @@ img {
 .annotation-arrow {
     position: absolute;
     top: 50%;
-    right: -50px;
-    transform: translateY(-50%) rotate(-10deg);
-    opacity: 0.8;
+    right: -70px;
+    transform: translateY(-50%) rotate(0deg);
+    opacity: 1;
+    z-index: 10;
 }
 
 /* Mobile Adjustments */
