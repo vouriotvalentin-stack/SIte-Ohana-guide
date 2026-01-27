@@ -2375,6 +2375,13 @@ img {
     /* Spacing from previous section */
 }
 
+@media (max-width: 991px) {
+    .cta-split-wrapper {
+        margin-bottom: 60px;
+        /* Reduced spacing before FAQ on mobile */
+    }
+}
+
 @media (min-width: 992px) {
     .cta-split-wrapper {
         flex-direction: row;
