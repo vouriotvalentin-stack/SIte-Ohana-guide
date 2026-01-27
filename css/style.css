@@ -2215,8 +2215,10 @@ img {
 .story-proof-image-wrapper {
     position: absolute;
     bottom: -40px;
-    right: -30px;
-    width: 170px;
+    right: -40px;
+    /* Shift out more to accommodate larger size */
+    width: 200px;
+    /* Increased from 170px */
     /* Smaller footprint */
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
@@ -2335,7 +2337,8 @@ img {
         /* Shift right slightly for dynamic look */
         align-self: center;
         transform: rotate(-3deg);
-        width: 150px;
+        width: 170px;
+        /* Increased from 150px */
         z-index: 10;
         /* Above main image */
     }
