@@ -2214,9 +2214,9 @@ img {
 /* Floating Proof Image (Clean & Compact) */
 .story-proof-image-wrapper {
     position: absolute;
-    bottom: -30px;
-    right: -20px;
-    width: 140px;
+    bottom: -40px;
+    right: -30px;
+    width: 170px;
     /* Smaller footprint */
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
@@ -2244,15 +2244,16 @@ img {
     position: absolute;
     bottom: -80px;
     /* Below the main visual logic */
-    right: 130px;
+    right: 160px;
     /* To the left of the proof image */
-    width: 220px;
+    width: 240px;
     z-index: 4;
     pointer-events: none;
 }
 
 .annotation-text {
-    font-family: 'Kalam', cursive, sans-serif;
+    font-family: var(--font-body);
+    /* Branding consistency */
     /* Handwriting font if available, else standard */
     font-size: 0.95rem;
     color: var(--anthracite);
@@ -2289,20 +2290,29 @@ img {
     }
 
     .story-proof-annotation {
-        right: 140px;
-        bottom: -60px;
-        width: 180px;
+        right: 0;
+        bottom: -110px;
+        /* Stack below on mobile */
+        width: 100%;
+        max-width: 280px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
     }
 
     .annotation-text {
-        font-size: 0.85rem;
-        text-align: right;
-        background: var(--white);
+        text-align: center;
+        width: 100%;
+    }
+
+    .annotation-arrow {
+        display: none;
+        /* Hide arrow on mobile stacking */
     }
 
     .story-visuals {
-        margin-bottom: 90px;
-        /* More space for the hanging elements */
+        margin-bottom: 130px;
+        /* More space for the stacked elements */
     }
 }
 
