@@ -267,6 +267,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Social Proof Card Animation (Apple Style Reveal)
+    const socialProof = document.querySelector('.story-proof-image-wrapper');
+    if (socialProof) {
+        gsap.from(socialProof, {
+            scrollTrigger: {
+                trigger: socialProof,
+                start: 'top 90%', // Start early
+                end: 'bottom 80%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 0,
+            scale: 0.5,
+            y: 50,
+            rotation: -15,
+            duration: 1.5,
+            ease: 'power3.out'
+        });
+    }
+
     // CTA Card Animation - Removed to fix GSAP warning
     // .cta-card no longer exists in DOM
 
