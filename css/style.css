@@ -2211,87 +2211,98 @@ img {
     transform: scale(1.02);
 }
 
-/* Floating Social Proof Card */
-.story-proof-card {
+/* Floating Proof Image (Clean & Compact) */
+.story-proof-image-wrapper {
     position: absolute;
-    bottom: 30px;
-    right: -30px;
+    bottom: -30px;
+    right: -20px;
+    width: 140px;
+    /* Smaller footprint */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     background: var(--white);
-    padding: 12px;
-    border-radius: 16px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-    /* Strong lift */
+    padding: 6px;
+    /* White border effect */
     transform: rotate(-3deg);
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: 10;
-    max-width: 240px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 5;
+    transition: transform 0.4s ease;
 }
 
-.story-section:hover .story-proof-card {
-    transform: rotate(0deg) scale(1.05) translateY(-5px);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+.story-section:hover .story-proof-image-wrapper {
+    transform: rotate(0deg) scale(1.05);
 }
 
-.proof-image img {
+.floating-proof-img {
     width: 100%;
     height: auto;
     border-radius: 8px;
     display: block;
-    margin-bottom: 10px;
 }
 
-.proof-content {
-    text-align: left;
-    padding: 0 4px;
+/* Annotation with Arrow */
+.story-proof-annotation {
+    position: absolute;
+    bottom: -80px;
+    /* Below the main visual logic */
+    right: 130px;
+    /* To the left of the proof image */
+    width: 220px;
+    z-index: 4;
+    pointer-events: none;
 }
 
-.proof-title {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 700;
+.annotation-text {
+    font-family: 'Kalam', cursive, sans-serif;
+    /* Handwriting font if available, else standard */
+    font-size: 0.95rem;
     color: var(--anthracite);
-    margin-bottom: 2px;
+    line-height: 1.4;
+    text-align: right;
+    font-style: italic;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.9);
+    /* Slight backdrop for readability if overlap */
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.proof-rating {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+.annotation-text strong {
+    color: var(--sienna);
+    font-weight: 700;
 }
 
-.proof-rating .stars {
-    color: #F59E0B;
-    /* Airbnb Star Color */
-    letter-spacing: -2px;
+.annotation-arrow {
+    position: absolute;
+    top: 50%;
+    right: -50px;
+    transform: translateY(-50%) rotate(-10deg);
+    opacity: 0.8;
 }
 
-.proof-rating .score {
-    font-weight: 600;
-    color: var(--zinc);
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 1080px) {
-    .story-visuals {
-        margin-right: 20px;
-        /* Space for hanging card */
-    }
-}
-
+/* Mobile Adjustments */
 @media (max-width: 960px) {
-    .story-visuals {
-        margin-right: 0;
-        margin-bottom: 50px;
+    .story-proof-image-wrapper {
+        width: 120px;
+        right: 0;
+        bottom: -40px;
     }
 
-    .story-proof-card {
-        right: 0;
-        /* Align with right edge */
-        bottom: -40px;
-        /* Hang below */
-        max-width: 200px;
+    .story-proof-annotation {
+        right: 140px;
+        bottom: -60px;
+        width: 180px;
+    }
+
+    .annotation-text {
+        font-size: 0.85rem;
+        text-align: right;
+        background: var(--white);
+    }
+
+    .story-visuals {
+        margin-bottom: 90px;
+        /* More space for the hanging elements */
     }
 }
 
