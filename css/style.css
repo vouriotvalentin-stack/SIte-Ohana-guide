@@ -2225,11 +2225,21 @@ img {
     /* White border effect */
     transform: rotate(-3deg);
     z-index: 5;
-    transition: transform 0.4s ease;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Bouncy transition */
+    cursor: pointer;
 }
 
 .story-section:hover .story-proof-image-wrapper {
+    /* Slight initial lift when hovering section */
     transform: rotate(0deg) scale(1.05);
+}
+
+.story-proof-image-wrapper:hover {
+    /* Strong zoom when hovering the card itself */
+    transform: rotate(0deg) scale(1.2) translateY(-10px) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    z-index: 30;
 }
 
 .proof-logo-badge {
