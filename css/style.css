@@ -2183,8 +2183,13 @@ img {
     }
 }
 
-.story-image-wrapper {
+/* Story Visuals Container */
+.story-visuals {
+    position: relative;
     order: 1;
+}
+
+.story-image-wrapper {
     border-radius: 24px;
     overflow: hidden;
     position: relative;
@@ -2206,40 +2211,87 @@ img {
     transform: scale(1.02);
 }
 
-/* Social Proof Overlay (Floating Card) */
-.story-proof-overlay {
+/* Floating Social Proof Card */
+.story-proof-card {
     position: absolute;
-    bottom: 24px;
-    right: -24px;
-    width: 200px;
-    /* Adjust based on image ratio */
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    bottom: 30px;
+    right: -30px;
+    background: var(--white);
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    /* Strong lift */
     transform: rotate(-3deg);
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: 2;
-    border: 4px solid var(--white);
+    z-index: 10;
+    max-width: 240px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.story-section:hover .story-proof-overlay {
+.story-section:hover .story-proof-card {
     transform: rotate(0deg) scale(1.05) translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.proof-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.proof-content {
+    text-align: left;
+    padding: 0 4px;
+}
+
+.proof-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--anthracite);
+    margin-bottom: 2px;
+}
+
+.proof-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.proof-rating .stars {
+    color: #F59E0B;
+    /* Airbnb Star Color */
+    letter-spacing: -2px;
+}
+
+.proof-rating .score {
+    font-weight: 600;
+    color: var(--zinc);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1080px) {
+    .story-visuals {
+        margin-right: 20px;
+        /* Space for hanging card */
+    }
 }
 
 @media (max-width: 960px) {
-    .story-image-wrapper {
-        overflow: visible;
-        /* Allow overlap on mobile if needed */
-        margin-bottom: 40px;
-        /* Space for the overlay if it hangs out */
+    .story-visuals {
+        margin-right: 0;
+        margin-bottom: 50px;
     }
 
-    .story-proof-overlay {
-        width: 160px;
-        right: 12px;
-        bottom: -30px;
-        transform: rotate(-3deg);
+    .story-proof-card {
+        right: 0;
+        /* Align with right edge */
+        bottom: -40px;
+        /* Hang below */
+        max-width: 200px;
     }
 }
 
