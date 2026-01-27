@@ -2214,12 +2214,9 @@ img {
 /* Floating Proof Image (Clean & Compact) */
 .story-proof-image-wrapper {
     position: absolute;
-    bottom: -50px;
-    /* Lower to balance height */
-    right: -50px;
-    /* Shift out more */
-    width: 240px;
-    /* Increased from 200px */
+    bottom: -40px;
+    right: -40px;
+    width: 200px;
     /* Smaller footprint */
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
