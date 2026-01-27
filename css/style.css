@@ -2310,63 +2310,63 @@ img {
 /* Mobile Adjustments */
 @media (max-width: 960px) {
     .story-visuals {
-        margin-bottom: 20px;
-        /* Reduced from 130px, handling via flow */
         display: flex;
         flex-direction: column;
         align-items: center;
+        margin-bottom: 40px;
     }
 
     .story-image-wrapper {
         width: 100%;
         max-width: 500px;
-        margin-bottom: 60px;
-        /* Space for the hanging card */
         position: relative;
+        margin-bottom: 0;
+        /* No extra space needed, proof will flow */
     }
 
     .story-proof-image-wrapper {
-        width: 140px;
-        right: -10px;
-        /* Hang slightly off */
-        bottom: -40px;
+        position: relative;
+        /* In flow! */
+        bottom: auto;
+        right: auto;
+        margin-top: -50px;
+        /* Pull up to overlap main image */
+        margin-right: -20px;
+        /* Shift right slightly for dynamic look */
+        align-self: center;
         transform: rotate(-3deg);
+        width: 150px;
+        z-index: 10;
+        /* Above main image */
     }
 
     .story-proof-image-wrapper:hover,
     .story-proof-image-wrapper:active {
-        /* Tame the zoom on mobile */
         transform: rotate(0deg) scale(1.1) translateY(-5px) !important;
         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
     }
 
     .story-proof-annotation {
         position: relative;
-        /* Flow normally below */
         bottom: auto;
         right: auto;
-        left: auto;
-        transform: none;
         width: 100%;
         max-width: 320px;
-        margin-top: 10px;
-        /* Spacing from the image cluster */
-        margin-bottom: 30px;
+        margin-top: 20px;
+        /* Clear separation from proof card */
         z-index: 5;
     }
 
     .annotation-text {
         text-align: center;
         width: 100%;
-        font-size: 0.9rem;
-        background: var(--cream);
-        /* Blend with bg or stand out? White is better usually. */
+        font-size: 0.95rem;
+        /* Slightly larger for readablity */
         background: var(--white);
     }
 
     .annotation-arrow {
         display: none;
-        /* Hide SVG on mobile */
     }
 
     .proof-logo-badge {
