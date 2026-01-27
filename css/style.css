@@ -3358,13 +3358,15 @@ img {
     }
 
     .modal-close {
-        top: -40px;
-        right: 0;
+        top: 15px;
+        left: 15px;
+        padding: 8px 14px 8px 10px;
+        font-size: 0.85rem;
     }
 
     .modal-close svg {
-        width: 28px;
-        height: 28px;
+        width: 18px;
+        height: 18px;
     }
 
     .video-wrapper video {
