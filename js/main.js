@@ -197,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Brand Title Animation (Ohana Guide - Premium Reveal)
+    // Brand Title Animation (Ohana Guide - Cinematic Zoom & Focus)
     const brandTitle = document.querySelector('.brand-title');
     if (brandTitle) {
         gsap.from(brandTitle, {
@@ -207,9 +207,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 toggleActions: 'play none none none'
             },
             opacity: 0,
-            y: 40, // Deeper slide up
-            scale: 0.9, // Subtle zoom in
-            duration: 1.8, // Very slow and smooth
+            scale: 0.7, // Text comes from "far away"
+            filter: "blur(10px)", // Starts blurry
+            duration: 2, // Slow and grand
             ease: 'power3.out'
         });
     }
