@@ -1180,7 +1180,8 @@ img {
     /* ... existing mobile styles ... */
 
     .respirez-pulse {
-        margin-top: 48px;
+        margin-top: 32px;
+        /* Decreased from 48px */
         width: 70px;
         /* Increased from 50px */
         height: 70px;
@@ -1254,8 +1255,8 @@ img {
     }
 
     .respirez-minimal .respirez-title {
-        font-size: 4.5rem;
-        /* Even larger */
+        font-size: 3.8rem;
+        /* Reduced from 4.5rem */
         margin-bottom: 16px;
         line-height: 1.05;
         letter-spacing: -2px;
