@@ -1,7 +1,5 @@
 /**
  * Ohana Guide - Main JavaScript
-...
-    console.log('✅ Ohana Guide initialized successfully');
  * Handles animations, interactions, and scroll behaviors
  */
 
@@ -198,6 +196,23 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: 'power2.out' // Smoother deceleration
         });
     });
+
+    // Brand Title Animation (Ohana Guide - Premium Reveal)
+    const brandTitle = document.querySelector('.brand-title');
+    if (brandTitle) {
+        gsap.from(brandTitle, {
+            scrollTrigger: {
+                trigger: brandTitle,
+                start: 'top 85%',
+                toggleActions: 'play none none none'
+            },
+            opacity: 0,
+            y: 40, // Deeper slide up
+            scale: 0.9, // Subtle zoom in
+            duration: 1.8, // Very slow and smooth
+            ease: 'power3.out'
+        });
+    }
 
     // Target Section Image Animation (Reveal with scale)
     const targetImage = document.querySelector('.target-image-wrapper');
@@ -440,6 +455,47 @@ document.addEventListener('DOMContentLoaded', () => {
         if (heroSection) stickyObserver.observe(heroSection);
         if (footer) stickyObserver.observe(footer);
     }
+
+    // ==========================================
+    // Mobile Pulse Scroll Animation
+    // ==========================================
+    ScrollTrigger.matchMedia({
+        // Mobile only
+        "(max-width: 767px)": function () {
+            const rings = gsap.utils.toArray('.pulse-ring');
+            if (rings.length) {
+                // Create a timeline linked to scroll
+                const pulseTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '.respirez-pulse',
+                        start: 'top 70%', // Start when pulse is near middle/bottom of screen
+                        end: 'bottom 30%', // End as it leaves upwards
+                        scrub: 1 // Smooth connection to scroll
+                    }
+                });
+
+                // Animate rings downwards and outwards as user scrolls
+                pulseTl.fromTo(rings,
+                    {
+                        y: -5,
+                        scale: 0.8,
+                        opacity: 1
+                    },
+                    {
+                        y: 40, // Move down
+                        scale: 1.5, // Expand
+                        opacity: 0, // Fade out
+                        duration: 1,
+                        stagger: {
+                            amount: 0.3,
+                            from: "start"
+                        },
+                        ease: "power1.out"
+                    }
+                );
+            }
+        }
+    });
 
     console.log('✅ GuideBnB initialized successfully');
 });

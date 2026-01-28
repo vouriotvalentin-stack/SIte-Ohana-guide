@@ -1139,16 +1139,19 @@ img {
 }
 
 .respirez-minimal .respirez-title {
-    font-family: 'Sen', sans-serif;
-    font-size: clamp(3rem, 10vw, 6rem);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
     color: var(--anthracite);
     font-weight: 400;
     letter-spacing: -0.03em;
-    margin-bottom: 24px;
+    margin-bottom: 32px;
+    /* Increased from 24px */
     opacity: 0.9;
+    animation: premiumBreathe 5s ease-in-out infinite;
 }
 
 .respirez-minimal .respirez-sub {
+    font-family: 'Raleway', sans-serif;
     font-size: clamp(1rem, 2.5vw, 1.35rem);
     color: var(--zinc);
     max-width: 500px;
@@ -1158,22 +1161,88 @@ img {
     margin: 0;
 }
 
-.respirez-arrow {
-    margin-top: 40px;
-    font-size: 2rem;
-    color: var(--sienna);
-    animation: bounceArrow 2s ease-in-out infinite;
+/* Pulse Animation */
+.respirez-pulse {
+    position: relative;
+    width: 80px;
+    /* Increased from 60px */
+    height: 80px;
+    /* Increased from 60px */
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-@keyframes bounceArrow {
+/* ... existing code ... */
+
+@media (max-width: 767px) {
+    /* ... existing mobile styles ... */
+
+    .respirez-pulse {
+        margin-top: 48px;
+        width: 70px;
+        /* Increased from 50px */
+        height: 70px;
+        /* Increased from 50px */
+    }
+
+    /* Disable CSS animation on mobile to let GSAP handle it */
+    .pulse-ring {
+        animation: none !important;
+        opacity: 1;
+        /* Force visibility by default */
+    }
+}
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-bottom: 1.5px solid var(--sienna);
+    opacity: 0;
+    animation: pulseDown 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.pulse-ring.delay-1 {
+    animation-delay: 0.8s;
+}
+
+.pulse-ring.delay-2 {
+    animation-delay: 1.6s;
+}
+
+@keyframes pulseDown {
+    0% {
+        transform: translateY(-10px) scale(0.8);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(20px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+@keyframes premiumBreathe {
 
     0%,
     100% {
-        transform: translateY(0);
+        filter: blur(0px);
+        opacity: 0.95;
+        transform: scale(1);
     }
 
     50% {
-        transform: translateY(10px);
+        filter: blur(1.5px);
+        opacity: 0.8;
+        transform: scale(0.98);
     }
 }
 
@@ -1185,18 +1254,24 @@ img {
     }
 
     .respirez-minimal .respirez-title {
-        font-size: 2.5rem;
+        font-size: 4.5rem;
+        /* Even larger */
         margin-bottom: 16px;
+        line-height: 1.05;
+        letter-spacing: -2px;
     }
 
     .respirez-minimal .respirez-sub {
-        font-size: 1rem;
-        max-width: 300px;
+        font-size: 0.9rem;
+        /* Smaller */
+        max-width: 280px;
+        /* Slightly tighter width */
     }
 
-    .respirez-arrow {
-        margin-top: 32px;
-        font-size: 1.5rem;
+    .respirez-pulse {
+        margin-top: 48px;
+        width: 50px;
+        height: 50px;
     }
 }
 
@@ -1328,6 +1403,9 @@ img {
     margin-bottom: 0px !important;
     display: block;
     line-height: 1.2;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    /* Significantly increased */
+    font-weight: 700;
 }
 
 .features .section-title {
