@@ -207,10 +207,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 toggleActions: 'play none none none'
             },
             opacity: 0,
-            scale: 0.7, // Text comes from "far away"
-            filter: "blur(10px)", // Starts blurry
-            duration: 2, // Slow and grand
-            ease: 'power3.out'
+            scale: 0.85, // Closer starting point for subtler effect
+            filter: "blur(5px)", // Less aggressive blur
+            duration: 2.5, // Even slower for elegance
+            ease: 'power2.out' // Smoother, less "snappy" easing
         });
     }
 
@@ -470,27 +470,26 @@ document.addEventListener('DOMContentLoaded', () => {
                         trigger: '.respirez-pulse',
                         start: 'top 70%', // Start when pulse is near middle/bottom of screen
                         end: 'bottom 30%', // End as it leaves upwards
-                        scrub: 1 // Smooth connection to scroll
+                        scrub: 1.5 // Added "weight"/inertia for smoother feel
                     }
                 });
 
-                // Animate rings downwards and outwards as user scrolls
                 pulseTl.fromTo(rings,
                     {
-                        y: -5,
-                        scale: 0.8,
+                        y: 0,
+                        scale: 0.9, // Start closer to final size
                         opacity: 1
                     },
                     {
-                        y: 40, // Move down
-                        scale: 1.5, // Expand
-                        opacity: 0, // Fade out
-                        duration: 1,
+                        y: 30, // Reduced vertical movement
+                        scale: 1.3, // Reduced expansion
+                        opacity: 0,
+                        duration: 1.5,
                         stagger: {
-                            amount: 0.3,
+                            amount: 0.4,
                             from: "start"
                         },
-                        ease: "power1.out"
+                        ease: "power2.out" // Smoother curve
                     }
                 );
             }

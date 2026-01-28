@@ -1204,15 +1204,15 @@ img {
     border: 1.5px solid transparent;
     border-bottom: 1.5px solid var(--sienna);
     opacity: 0;
-    animation: pulseDown 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    animation: pulseDown 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
 }
 
 .pulse-ring.delay-1 {
-    animation-delay: 0.8s;
+    animation-delay: 1.5s;
 }
 
 .pulse-ring.delay-2 {
-    animation-delay: 1.6s;
+    animation-delay: 3s;
 }
 
 @keyframes pulseDown {
