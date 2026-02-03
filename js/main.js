@@ -346,13 +346,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     const modal = document.getElementById('videoModal');
     const openBtn = document.getElementById('openDemo');
+    const openBtnHero = document.getElementById('openDemoHero'); // New Hero Button
     const closeBtn = document.querySelector('.modal-close');
     const backdrop = document.querySelector('.modal-backdrop');
     const video = document.getElementById('demoVideo');
     const modalContent = document.querySelector('.modal-content');
 
-    if (openBtn && modal) {
-        openBtn.addEventListener('click', () => {
+    if (modal) {
+        // Shared Open Function
+        const openModal = (e) => {
+            if (e) e.preventDefault(); // Prevent default anchor behavior
             modal.classList.add('active');
             document.body.style.overflow = 'hidden'; // Prevent scrolling
 
@@ -365,7 +368,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     modalContent.classList.add('vertical');
                 }
             }
-        });
+        };
+
+        // Attach listeners
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (openBtnHero) openBtnHero.addEventListener('click', openModal);
 
         const closeModal = () => {
             modal.classList.remove('active');
