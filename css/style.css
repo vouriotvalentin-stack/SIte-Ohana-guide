@@ -4091,3 +4091,128 @@ img {
 .legal-section a:hover {
     color: var(--sienna-hover);
 }
+
+/* ==========================================
+   SECONDARY CTA - "M'envoyer un message"
+   ========================================== */
+
+/* Generic message button (outline style) */
+.btn-message {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 14px 28px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    border: 2px solid var(--sienna);
+    color: var(--sienna);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.btn-message:hover {
+    background: var(--sienna);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sienna);
+}
+
+.btn-message svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Header nav message link */
+.nav-message-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.nav-message-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--white);
+    color: var(--white);
+}
+
+.nav-message-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.header.scrolled .nav-message-link {
+    color: var(--sienna);
+    border-color: var(--sienna);
+}
+
+.header.scrolled .nav-message-link:hover {
+    background: var(--sienna);
+    color: var(--white);
+}
+
+/* Mobile menu message link */
+.mobile-menu-msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 0 !important;
+    font-weight: 600 !important;
+    color: var(--sienna) !important;
+    border: 2px solid var(--sienna) !important;
+    border-radius: var(--radius-full);
+    text-align: center;
+    transition: all var(--transition-base);
+}
+
+.mobile-menu-msg:hover {
+    background: var(--sienna);
+    color: var(--white) !important;
+}
+
+.mobile-menu-msg svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Mobile sticky CTA bar - message link */
+@media (max-width: 767px) {
+    .mobile-sticky-cta-msg {
+        display: block;
+        text-align: center;
+        margin-top: 8px;
+        font-family: var(--font-heading);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--sienna);
+        text-decoration: none;
+        padding: 6px 0;
+        transition: color var(--transition-fast);
+    }
+
+    .mobile-sticky-cta-msg:hover {
+        color: var(--sienna-hover);
+        text-decoration: underline;
+    }
+}
+
+/* CTA split section - message button sizing */
+.cta-split-action .btn-message {
+    width: 100%;
+    max-width: 350px;
+    margin-top: 12px;
+}
