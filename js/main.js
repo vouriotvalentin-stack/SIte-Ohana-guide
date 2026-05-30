@@ -249,21 +249,66 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Pain Points Animations (Apple Style)
-    gsap.utils.toArray('.pain-item').forEach((item, index) => {
-        gsap.from(item, {
-            scrollTrigger: {
-                trigger: item,
-                start: 'top 85%',
-                toggleActions: 'play none none none'
-            },
-            opacity: 0,
-            y: 15, // Subtle lift
-            duration: 1.2, // Elegant entry
-            delay: index * 0.12, // Smooth ripple
-            ease: 'power2.out'
-        });
-    });
+    // Séquence pain points — animations au scroll (IntersectionObserver, robuste)
+    document.documentElement.classList.add('js-on');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function onEnter(selector, cb, threshold) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { cb(el); io.unobserve(el); }
+            });
+        }, { threshold: threshold || 0.25, rootMargin: '0px 0px -18% 0px' });
+        io.observe(el);
+    }
+    // Beat 1 : messages du téléphone, un à un
+    onEnter('.pain-phone', (el) => el.classList.add('is-visible'), 0.3);
+    // Beat 2 : écriture du post-it
+    onEnter('.postit', (el) => el.classList.add('is-writing'), 0.4);
+    // Beat 3 : la note moyenne qui chute de 4,9 à 4,6, EN BOUCLE
+    onEnter('.rating-card', (el) => {
+        const num = el.querySelector('.rating-num');
+        if (!num) return;
+        if (reduceMotion) { num.textContent = '4,6'; return; }
+        const from = 4.9, to = 4.6, dropDur = 1400, hold = 1500, gap = 600;
+        num.style.transition = 'opacity 0.3s ease';
+        function drop() {
+            const t0 = performance.now();
+            (function tick(now) {
+                const p = Math.min(1, (now - t0) / dropDur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                num.textContent = (from + (to - from) * eased).toFixed(1).replace('.', ',');
+                if (p < 1) { requestAnimationFrame(tick); return; }
+                // maintien sur 4,6, puis reset en fondu et nouvelle chute (boucle)
+                setTimeout(function () {
+                    num.style.opacity = '0';
+                    setTimeout(function () {
+                        num.textContent = from.toFixed(1).replace('.', ',');
+                        num.style.opacity = '1';
+                        setTimeout(drop, gap);
+                    }, 300);
+                }, hold);
+            })(t0);
+        }
+        drop();
+    }, 0.25);
+
+    // Entrée douce des visuels (téléphone, post-it, note) — fade-in subtil au scroll
+    const beatVisuals = document.querySelectorAll('.pain-points .beat-visual');
+    if (reduceMotion) {
+        beatVisuals.forEach((el) => el.classList.add('viz-in'));
+    } else {
+        const vizIO = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('viz-in');
+                    vizIO.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.25, rootMargin: '0px 0px -15% 0px' });
+        beatVisuals.forEach((el) => vizIO.observe(el));
+    }
 
     // Pricing Cards Animations
     gsap.utils.toArray('.pricing-card').forEach((card, index) => {
@@ -409,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (otherItem !== item && otherItem.classList.contains('active')) {
                     otherItem.classList.remove('active');
                     otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
                 }
             });
 
@@ -417,8 +463,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (item.classList.contains('active')) {
                 answer.style.maxHeight = answer.scrollHeight + "px";
+                question.setAttribute('aria-expanded', 'true');
             } else {
                 answer.style.maxHeight = null;
+                question.setAttribute('aria-expanded', 'false');
             }
         });
     });
@@ -431,14 +479,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileStickyCtaBar && window.innerWidth <= 767) {
         const heroSection = document.getElementById('hero');
         const footer = document.querySelector('footer');
+        const ctaSection = document.getElementById('pricing');
 
-        // We'll track visibility of Hero and Footer
         let isHeroVisible = true;
         let isFooterVisible = false;
+        let isCtaVisible = false;
 
         const updateCtaVisibility = () => {
-            // Show CTA only if Hero is NOT visible AND Footer is NOT visible
-            if (!isHeroVisible && !isFooterVisible) {
+            // Masquer le sticky si Hero, section CTA ou Footer visibles (évite le doublon)
+            if (!isHeroVisible && !isFooterVisible && !isCtaVisible) {
                 mobileStickyCtaBar.classList.add('visible');
             } else {
                 mobileStickyCtaBar.classList.remove('visible');
@@ -449,6 +498,8 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(entry => {
                 if (entry.target.id === 'hero') {
                     isHeroVisible = entry.isIntersecting;
+                } else if (entry.target.id === 'pricing') {
+                    isCtaVisible = entry.isIntersecting;
                 } else if (entry.target.tagName === 'FOOTER') {
                     isFooterVisible = entry.isIntersecting;
                 }
@@ -460,6 +511,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (heroSection) stickyObserver.observe(heroSection);
+        if (ctaSection) stickyObserver.observe(ctaSection);
         if (footer) stickyObserver.observe(footer);
     }
 
