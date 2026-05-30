@@ -440,6 +440,55 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
+    // Lead Magnet Modal (Aperçu personnalisé — Netlify Forms)
+    // ==========================================
+    const leadModal = document.getElementById('leadModal');
+    if (leadModal) {
+        const leadCard = leadModal.querySelector('.lead-modal-card');
+        const leadForm = document.getElementById('leadForm');
+        const openLead = (e) => {
+            if (e) e.preventDefault();
+            leadModal.classList.add('is-open');
+            leadModal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            const firstField = document.getElementById('lead-prenom');
+            if (firstField) setTimeout(() => firstField.focus(), 350);
+        };
+        const closeLead = () => {
+            leadModal.classList.remove('is-open');
+            leadModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+        document.querySelectorAll('[data-lead-open]').forEach((btn) => btn.addEventListener('click', openLead));
+        leadModal.querySelectorAll('[data-lead-close]').forEach((btn) => btn.addEventListener('click', closeLead));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && leadModal.classList.contains('is-open')) closeLead();
+        });
+
+        if (leadForm) {
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = leadForm.querySelector('.lead-submit');
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Envoi…'; }
+                const body = new URLSearchParams(new FormData(leadForm)).toString();
+                fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: body
+                }).then(() => {
+                    const prenom = document.getElementById('lead-prenom');
+                    const nameSpan = document.getElementById('leadSuccessName');
+                    if (nameSpan && prenom && prenom.value) nameSpan.textContent = ' ' + prenom.value.trim();
+                    if (leadCard) leadCard.classList.add('is-sent');
+                }).catch(() => {
+                    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Recevoir mon aperçu'; }
+                    alert("Oups, l'envoi a échoué. Réessayez, ou écrivez-moi à benjamin@entrepreneuraligne.fr");
+                });
+            });
+        }
+    }
+
+    // ==========================================
     // FAQ Accordion
     // ==========================================
     const faqQuestions = document.querySelectorAll('.faq-question');
