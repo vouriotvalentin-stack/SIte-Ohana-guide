@@ -470,20 +470,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 const submitBtn = leadForm.querySelector('.lead-submit');
                 if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Envoi…'; }
-                const body = new URLSearchParams(new FormData(leadForm)).toString();
-                fetch('/', {
+                const onError = () => {
+                    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Recevoir mon aperçu'; }
+                    alert("Oups, l'envoi a échoué. Réessayez, ou écrivez-moi à benjamin@entrepreneuraligne.fr");
+                };
+                fetch(leadForm.action, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: body
-                }).then(() => {
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(leadForm)
+                }).then((response) => {
+                    if (!response.ok) { onError(); return; }
                     const prenom = document.getElementById('lead-prenom');
                     const nameSpan = document.getElementById('leadSuccessName');
                     if (nameSpan && prenom && prenom.value) nameSpan.textContent = ' ' + prenom.value.trim();
                     if (leadCard) leadCard.classList.add('is-sent');
-                }).catch(() => {
-                    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Recevoir mon aperçu'; }
-                    alert("Oups, l'envoi a échoué. Réessayez, ou écrivez-moi à benjamin@entrepreneuraligne.fr");
-                });
+                }).catch(onError);
             });
         }
     }
