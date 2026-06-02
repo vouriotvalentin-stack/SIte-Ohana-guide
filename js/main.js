@@ -486,8 +486,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (window.OhanaTracking) {
                         window.OhanaTracking.push(Object.assign({ event: 'lead_submit_success', form_id: 'leadForm' }, window.OhanaTracking.utmEventFields(u)));
                     }
-                    // Aperçu demandé : redirection vers /merci-contact en repassant les UTMs.
-                    var dest = window.OhanaTracking ? window.OhanaTracking.appendUtmsToUrl('/merci-contact.html', u) : '/merci-contact.html';
+                    // Demande de démo : redirection vers /merci-demo en repassant les UTMs.
+                    var dest = window.OhanaTracking ? window.OhanaTracking.appendUtmsToUrl('/merci-demo.html', u) : '/merci-demo.html';
                     setTimeout(function () { window.location.assign(dest); }, 600);
                 }).catch(onError);
             });
