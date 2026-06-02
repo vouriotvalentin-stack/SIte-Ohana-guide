@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
+    <!-- dataLayer init (avant tout) -->
+    <script>window.dataLayer = window.dataLayer || [];</script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WF8XLRSK');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Cal.com embed loader -->
+    <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","byohana",{origin:"https://app.cal.com"});</script>
+    <!-- End Cal.com embed loader -->
+    <!-- ByOhana tracking -->
+    <script src="js/tracking.js?v=1"></script>
+
     <!-- SEO Meta Tags Optimisés -->
     <title>ByOhana | Livret d'Accueil Digital — Bastides & Lieux d'Exception</title>
     <meta name="description" content="Un accueil à la hauteur de votre lieu. ByOhana crée le livret d'accueil digital sur-mesure des bastides, mas et lieux d'exception : multilingue, clé en main.">
@@ -113,6 +128,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WF8XLRSK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
 
     <!-- ==================== HEADER ==================== -->
     <header class="header" id="header">
@@ -123,9 +142,9 @@
                 <a href="#features" class="nav-link">Fonctionnalités</a>
                 <a href="#process" class="nav-link">Comment ça marche</a>
                 <a href="#pricing" class="nav-link">Sur-mesure</a>
-                <a href="mailto:benjamin@entrepreneuraligne.fr?subject=Question%20ByOhana" class="nav-message-link">
+                <a href="#" class="nav-message-link" data-lead-open>
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    M'écrire
+                    Demander mon aperçu
                 </a>
                 <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-primary">Réserver un appel</a>
             </nav>
@@ -143,9 +162,9 @@
             <a href="#pricing">Sur-mesure</a>
             <a href="#story">L'histoire</a>
             <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-primary mobile-menu-cta">Réserver un appel</a>
-            <a href="mailto:benjamin@entrepreneuraligne.fr?subject=Question%20ByOhana" class="mobile-menu-msg">
+            <a href="#" class="mobile-menu-msg" data-lead-open>
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                M'envoyer un message
+                Demander mon aperçu
             </a>
         </div>
     </header>
@@ -676,9 +695,9 @@
                             <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-outline">
                                 Réserver un appel
                             </a>
-                            <a href="mailto:benjamin@entrepreneuraligne.fr?subject=Question%20ByOhana" class="btn-message">
+                            <a href="#" class="btn-message" data-lead-open>
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                                M'envoyer un message
+                                Demander mon aperçu
                             </a>
                         </div>
                     </div>
@@ -810,9 +829,9 @@
                         <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-primary btn-lg" style="width: 100%; max-width: 350px;">
                             Réserver un appel
                         </a>
-                        <a href="mailto:benjamin@entrepreneuraligne.fr?subject=Mon%20projet%20ByOhana" class="btn-message">
+                        <a href="#" class="btn-message" data-lead-open>
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                            M'envoyer un message
+                            Demander mon aperçu
                         </a>
                         <div class="cta-reassurance">
                             <span style="display: flex; align-items: center; gap: 6px;">
@@ -1002,6 +1021,6 @@
     </div>
 
     <!-- JavaScript -->
-    <script src="js/main.js?v=322" defer></script>
+    <script src="js/main.js?v=323" defer></script>
 </body>
 </html>

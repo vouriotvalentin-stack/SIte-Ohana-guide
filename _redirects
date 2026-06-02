@@ -1,0 +1,9 @@
+# Netlify redirects — garantit la resolution des pages de remerciement quel que
+# soit le reglage "Pretty URLs". Deux tunnels de conversion :
+#   - apres booking Cal      -> /merci-appel.html
+#   - apres demande d'apercu -> /merci-contact.html
+# Ces regles couvrent les acces sans extension pour ne jamais perdre merci_confirmed.
+/merci-appel       /merci-appel.html     200
+/merci-appel/      /merci-appel.html     200
+/merci-contact     /merci-contact.html   200
+/merci-contact/    /merci-contact.html   200

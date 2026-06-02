@@ -460,6 +460,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.overflow = '';
         };
         document.querySelectorAll('[data-lead-open]').forEach((btn) => btn.addEventListener('click', openLead));
+        // Ouverture auto si on arrive avec #apercu (CTA "Demander mon aperçu" depuis une autre page).
+        if (window.location.hash === '#apercu') openLead();
         leadModal.querySelectorAll('[data-lead-close]').forEach((btn) => btn.addEventListener('click', closeLead));
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && leadModal.classList.contains('is-open')) closeLead();
@@ -480,10 +482,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     body: new FormData(leadForm)
                 }).then((response) => {
                     if (!response.ok) { onError(); return; }
-                    const prenom = document.getElementById('lead-prenom');
-                    const nameSpan = document.getElementById('leadSuccessName');
-                    if (nameSpan && prenom && prenom.value) nameSpan.textContent = ' ' + prenom.value.trim();
-                    if (leadCard) leadCard.classList.add('is-sent');
+                    var u = window.OhanaTracking ? window.OhanaTracking.getUtms() : {};
+                    if (window.OhanaTracking) {
+                        window.OhanaTracking.push(Object.assign({ event: 'lead_submit_success', form_id: 'leadForm' }, window.OhanaTracking.utmEventFields(u)));
+                    }
+                    // Aperçu demandé : redirection vers /merci-contact en repassant les UTMs.
+                    var dest = window.OhanaTracking ? window.OhanaTracking.appendUtmsToUrl('/merci-contact.html', u) : '/merci-contact.html';
+                    setTimeout(function () { window.location.assign(dest); }, 600);
                 }).catch(onError);
             });
         }

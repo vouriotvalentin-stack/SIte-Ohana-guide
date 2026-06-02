@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- dataLayer init (avant tout) -->
+    <script>window.dataLayer = window.dataLayer || [];</script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WF8XLRSK');</script>
+    <!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Merci, votre aperçu est en route — ByOhana</title>
+    <meta name="description" content="Merci, votre demande d'aperçu est bien reçue.">
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css?v=2000">
+
+    <!-- ByOhana tracking (capture UTMs + 'page'). Pas de loader Cal ici : aucun booking sur cette page. -->
+    <script src="js/tracking.js?v=1"></script>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WF8XLRSK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header scrolled" id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">ByOhana</a>
+
+            <nav class="nav">
+                <a href="index.html#features" class="nav-link">Fonctionnalités</a>
+                <a href="index.html#process" class="nav-link">Comment ça marche</a>
+                <a href="index.html#pricing" class="nav-link">Sur-mesure</a>
+                <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-primary">Réserver un appel</a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+                <span style="background-color: var(--anthracite);"></span>
+                <span style="background-color: var(--anthracite);"></span>
+                <span style="background-color: var(--anthracite);"></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html#features">Fonctionnalités</a>
+            <a href="index.html#process">Comment ça marche</a>
+            <a href="index.html#pricing">Sur-mesure</a>
+            <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-primary mobile-menu-cta">Réserver un appel</a>
+        </div>
+    </header>
+
+    <main class="container legal-content" style="text-align:center;">
+        <div class="legal-section">
+            <h1 class="target-title" style="margin-bottom: 24px;">Merci, votre demande est bien reçue.</h1>
+            <p>Je prépare votre aperçu personnalisé et je reviens vers vous très vite par email. À tout de suite&nbsp;!</p>
+            <p>Envie d'en parler de vive voix sans attendre&nbsp;?</p>
+            <p style="margin-top: 24px;">
+                <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-primary">Réserver un appel</a>
+            </p>
+            <p style="margin-top: 16px;">
+                <a href="index.html" class="nav-link">Retour à l'accueil</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-brand">ByOhana</span>
+
+            <nav class="footer-links">
+                <a href="mentions.html">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+                <a href="mailto:benjamin@entrepreneuraligne.fr">Contact</a>
+            </nav>
+
+            <span class="footer-copy">© 2026 ByOhana. Tous droits réservés.</span>
+        </div>
+    </footer>
+
+    <!-- merci_confirmed push : query d'abord, sinon sessionStorage -->
+    <script>(function () {
+        var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+        var q = new URLSearchParams(location.search);
+        var sot = 'none';
+        var u = {};
+        var hasQ = KEYS.some(function (k) { return q.get(k); });
+        if (hasQ) {
+            sot = 'query';
+            KEYS.forEach(function (k) { u[k] = q.get(k) || ''; });
+        } else {
+            var s = {};
+            try { s = JSON.parse(sessionStorage.getItem('ohana_attribution') || '{}'); } catch (e) {}
+            if (Object.keys(s).length) { sot = 'session'; }
+            KEYS.forEach(function (k) { u[k] = s[k] || ''; });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: 'merci_confirmed', merci_type: 'contact', page_path: '/merci-contact.html', source_of_truth: sot }, u));
+    })();</script>
+</body>
+</html>
