@@ -480,6 +480,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     const field = leadForm.querySelector('[name="' + k + '"]');
                     if (field) field.value = utms[k] || '';
                 });
+                // Normalise le lien du lieu : si l'utilisateur tape "bonjour.com" sans schema, on prefixe https://
+                const lieuField = leadForm.querySelector('[name="lien_lieu"]');
+                if (lieuField) {
+                    const v = lieuField.value.trim();
+                    if (v && !/^https?:\/\//i.test(v)) lieuField.value = 'https://' + v;
+                }
                 const submitBtn = leadForm.querySelector('.lead-submit');
                 if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Envoi…'; }
                 const onError = () => {
