@@ -589,6 +589,15 @@
                     <input type="hidden" name="_subject" value="Nouveau lead ByOhana — aperçu de lieu">
                     <p class="lead-hp"><label>Ne remplissez pas ceci&nbsp;: <input name="_gotcha"></label></p>
 
+                    <!-- Attribution : remplis au submit par main.js depuis OhanaTracking.getUtms(). Embarques par FormData (email Formspree) + dual-send Notion. -->
+                    <input type="hidden" name="utm_source"   id="lead-utm_source">
+                    <input type="hidden" name="utm_medium"   id="lead-utm_medium">
+                    <input type="hidden" name="utm_campaign" id="lead-utm_campaign">
+                    <input type="hidden" name="utm_term"     id="lead-utm_term">
+                    <input type="hidden" name="utm_content"  id="lead-utm_content">
+                    <input type="hidden" name="gclid"        id="lead-gclid">
+                    <input type="hidden" name="fbclid"       id="lead-fbclid">
+
                     <div class="lead-field">
                         <label for="lead-prenom">Prénom</label>
                         <input type="text" id="lead-prenom" name="prenom" required autocomplete="given-name">
