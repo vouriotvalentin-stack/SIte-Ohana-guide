@@ -308,7 +308,7 @@
                     </div>
                     <div class="lead-field">
                         <label for="lead-lieu">Lien de votre lieu <span class="lead-opt">(facultatif)</span></label>
-                        <input type="url" id="lead-lieu" name="lien_lieu" placeholder="Airbnb, site, Instagram…">
+                        <input type="text" inputmode="url" id="lead-lieu" name="lien_lieu" placeholder="Airbnb, site, Instagram…">
                     </div>
 
                     <label class="lead-consent">
@@ -364,6 +364,8 @@
                 if (leadForm) {
                     leadForm.addEventListener('submit', function (e) {
                         e.preventDefault();
+                        // EN PLUS de Formspree : envoi du lead vers Notion via la Netlify Function (source = Landing A).
+                        if (window.OhanaTracking && window.OhanaTracking.sendLead) window.OhanaTracking.sendLead(leadForm);
                         var btn = leadForm.querySelector('.lead-submit');
                         var onError = function () {
                             if (btn) { btn.disabled = false; btn.textContent = 'Recevoir mon aperçu'; }

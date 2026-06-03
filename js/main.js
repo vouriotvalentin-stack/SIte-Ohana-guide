@@ -468,28 +468,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (leadForm) {
-            // URL de la fonction serverless Notion (deployee sur Vercel).
-            const LEAD_NOTION_ENDPOINT = 'https://ohana-cal-webhook.vercel.app/api/lead-to-notion';
             const UTM_FIELDS = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
 
             leadForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                // Remplit les champs caches d'attribution avant l'envoi (Formspree les embarque, Notion les recoit).
+                // Remplit les champs caches d'attribution avant l'envoi (Formspree les embarque dans l'email).
                 const utms = (window.OhanaTracking && window.OhanaTracking.getUtms()) || {};
                 UTM_FIELDS.forEach((k) => {
                     const field = leadForm.querySelector('[name="' + k + '"]');
                     if (field) field.value = utms[k] || '';
                 });
-                // page_source = la page (LP) ou la demande est faite, pour distinguer les landing pages.
-                const pageSource = window.location.pathname;
-                const pageSourceField = leadForm.querySelector('[name="page_source"]');
-                if (pageSourceField) pageSourceField.value = pageSource;
                 // Normalise le lien du lieu : si l'utilisateur tape "bonjour.com" sans schema, on prefixe https://
                 const lieuField = leadForm.querySelector('[name="lien_lieu"]');
                 if (lieuField) {
                     const v = lieuField.value.trim();
                     if (v && !/^https?:\/\//i.test(v)) lieuField.value = 'https://' + v;
                 }
+                // EN PLUS de Formspree : envoi du lead vers Notion via la Netlify Function (fire-and-forget).
+                if (window.OhanaTracking && window.OhanaTracking.sendLead) window.OhanaTracking.sendLead(leadForm);
                 const submitBtn = leadForm.querySelector('.lead-submit');
                 if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Envoi…'; }
                 const onError = () => {
@@ -503,24 +499,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }).then((response) => {
                     if (!response.ok) { onError(); return; }
                     var u = window.OhanaTracking ? window.OhanaTracking.getUtms() : {};
-                    // Dual-send Notion : fire-and-forget, ne bloque ni l'email Formspree ni la redirection /merci-demo.
-                    if (LEAD_NOTION_ENDPOINT.indexOf('TODO') === -1) {
-                        try {
-                            fetch(LEAD_NOTION_ENDPOINT, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                keepalive: true, // survit a la navigation vers /merci-demo
-                                body: JSON.stringify(Object.assign({
-                                    type: 'apercu',
-                                    prenom: (leadForm.querySelector('[name="prenom"]') || {}).value || '',
-                                    email:  (leadForm.querySelector('[name="email"]')  || {}).value || '',
-                                    lien_lieu: (leadForm.querySelector('[name="lien_lieu"]') || {}).value || '',
-                                    marketing: !!(leadForm.querySelector('[name="marketing"]') || {}).checked,
-                                    source: window.location.pathname
-                                }, u))
-                            }).catch(function () {});
-                        } catch (e) {}
-                    }
                     if (window.OhanaTracking) {
                         window.OhanaTracking.push(Object.assign({ event: 'lead_submit_success', form_id: 'leadForm' }, window.OhanaTracking.utmEventFields(u)));
                     }

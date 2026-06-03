@@ -93,8 +93,11 @@
     }
     var cal = calApi();
     if (!cal) { console.warn('[OhanaTracking] Cal embed pas charge — fallback navigation native.'); return false; }
-    var config = { layout: 'month_view', notes: utmString(u) }; // notes => les UTMs restent sur le booking
+    // UTMs en CHAMP CACHÉ : tracking natif Cal (utm_*) + metadata. Plus jamais dans les "additional notes" visibles.
+    var config = { layout: 'month_view' };
     ALL_KEYS.forEach(function (k) { if (u[k]) config[k] = u[k]; });
+    config.metadata = utmEventFields(u); // remonte dans le payload webhook BOOKING_CREATED (phase 2 Cal -> Notion)
+    config.metadata.page_source = window.location.pathname; // LP d'ou le popup est ouvert
     cal('modal', { calLink: CAL_LINK, config: config });
     window.dataLayer.push(Object.assign({ event: 'cal_popup_open' }, utmEventFields(u)));
     return true;
@@ -152,13 +155,40 @@
     page_title: document.title
   }, utmEventFields(attribution)));
 
-  // ---- API publique (consommee par main.js et le script inline de lp-a) ----
+  // ---- Envoi du lead vers la Netlify Function -> Notion (EN PLUS de Formspree) ----
+  // Lit les champs du formulaire + les UTMs first-touch, POST JSON same-origin (pas de CORS).
+  // Fire-and-forget avec keepalive : ne bloque ni l'email Formspree ni la redirection /merci-demo.
+  function sendLead(form, extra) {
+    try {
+      if (!form) return;
+      var val = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value : ''; };
+      var checked = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? !!el.checked : false; };
+      var body = Object.assign({
+        prenom: val('prenom'),
+        email: val('email'),
+        lien_lieu: val('lien_lieu'),
+        consentement: checked('consentement'),
+        marketing: checked('marketing'),
+        source: val('source') || 'Site',
+        type: 'Aperçu'
+      }, utmEventFields(getUtms()), extra || {});
+      fetch('/.netlify/functions/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify(body)
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // ---- API publique (consommee par main.js et les scripts inline lp-a/lp-b) ----
   window.OhanaTracking = {
     CAL_LINK: CAL_LINK,
     getUtms: getUtms,
     appendUtmsToUrl: appendUtmsToUrl,
     utmEventFields: utmEventFields,
     openCalPopup: openCalPopup,
+    sendLead: sendLead,
     push: function (p) { window.dataLayer.push(p); }
   };
 })(window, document);
