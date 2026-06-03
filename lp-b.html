@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- dataLayer init (avant tout) -->
+    <script>window.dataLayer = window.dataLayer || [];</script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WF8XLRSK');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Cal.com embed loader -->
+    <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","byohana",{origin:"https://app.cal.com"});</script>
+    <!-- End Cal.com embed loader -->
+    <!-- ByOhana tracking -->
+    <script src="js/tracking.js?v=1"></script>
+    <title>ByOhana — Un accueil à la hauteur de vos hôtes les plus exigeants</title>
+    <meta name="description" content="Vos hôtes paient pour l'exception. Protégez votre réputation avec un guide d'accueil digital à l'image de votre lieu. Aperçu personnalisé offert.">
+    <!-- Landing publicitaire : pas d'indexation (ne concurrence pas le site) -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- On réutilise le design system du site (tokens, polices, boutons, modale/formulaire) -->
+    <link rel="stylesheet" href="css/style.css?v=1022">
+
+    <style>
+        /* ============================================================
+           LANDING PAGE — Variante B (angle réputation / client exigeant)
+           Design IDENTIQUE à la variante A — seul le message change.
+           ============================================================ */
+        .lp-body { background: var(--cream); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+        .lp-body img { display: block; max-width: 100%; }
+        .lp-container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+        /* ---------- Header minimal ---------- */
+        .lp-header { position: absolute; top: 0; left: 0; width: 100%; z-index: 20; padding: 24px 0; }
+        .lp-header .lp-container { display: flex; align-items: center; justify-content: space-between; }
+        .lp-logo { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: #fff; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+        .lp-header-tag { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; color: #fff; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); padding: 7px 15px; border-radius: 999px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+        /* ---------- Hero ---------- */
+        .lp-hero { position: relative; min-height: 94vh; min-height: 94svh; display: flex; align-items: center; overflow: hidden; background: var(--espresso); }
+        .lp-hero-img, .lp-hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .lp-hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,22,17,0.5) 0%, rgba(28,22,17,0.62) 55%, rgba(28,22,17,0.8) 100%); z-index: 2; }
+        .lp-hero-content { position: relative; z-index: 3; max-width: 720px; margin: 0 auto; text-align: center; padding: 130px 22px 90px; }
+        .lp-eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.76rem; font-weight: 600; color: var(--terra-light); margin-bottom: 22px; }
+        .lp-stars { display: inline-flex; gap: 3px; color: var(--gold); font-size: 1rem; margin-bottom: 18px; letter-spacing: 2px; }
+        .lp-h1 { font-family: var(--font-display); font-weight: 600; color: #fff; font-size: clamp(2.2rem, 5vw, 3.7rem); line-height: 1.12; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0,0,0,0.4); margin-bottom: 22px; }
+        .lp-sub { font-size: clamp(1.05rem, 2.2vw, 1.28rem); line-height: 1.6; color: rgba(255,255,255,0.94); max-width: 600px; margin: 0 auto 36px; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+        .lp-sub strong { color: #fff; font-weight: 600; }
+        .lp-trust { display: block; margin-top: 18px; font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.82); }
+
+        /* ---------- Bande de réassurance (sombre) ---------- */
+        .lp-strip { background: var(--espresso); border-top: 1px solid rgba(255,255,255,0.07); padding: 26px 0; }
+        .lp-strip-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; }
+        .lp-strip-item { display: inline-flex; align-items: center; gap: 10px; color: var(--cream-on-dark); font-size: 0.96rem; font-weight: 500; }
+        .lp-strip-item svg { width: 20px; height: 20px; stroke: var(--terra-light); flex-shrink: 0; }
+
+        /* ---------- Sections ---------- */
+        .lp-section { padding: 88px 0; }
+        .lp-h2 { font-family: var(--font-display); font-weight: 600; color: var(--espresso); font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.16; letter-spacing: -0.01em; }
+
+        /* Pitch (problème -> solution) */
+        .lp-pitch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .lp-pitch-text p { color: var(--zinc); font-size: 1.1rem; line-height: 1.7; margin-top: 18px; }
+        .lp-pitch-text strong { color: var(--espresso); font-weight: 600; }
+        .lp-pitch-img img { width: 100%; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,0.18); }
+
+        /* Bénéfices */
+        .lp-benefits { background: var(--linen); }
+        .lp-benefits-head { text-align: center; margin-bottom: 54px; }
+        .lp-benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .lp-benefit { text-align: left; }
+        .lp-benefit-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+        .lp-benefit-icon svg { width: 40px; height: 40px; stroke: var(--sienna); stroke-width: 1.3; }
+        .lp-benefit h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; color: var(--espresso); margin-bottom: 10px; }
+        .lp-benefit p { color: var(--zinc); font-size: 1rem; line-height: 1.6; }
+
+        /* Preuve */
+        .lp-proof-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: stretch; }
+        .lp-quote { background: #fff; border-radius: 18px; padding: 34px 34px 30px; box-shadow: 0 24px 50px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .lp-quote .lp-stars { color: var(--gold); margin-bottom: 16px; }
+        .lp-quote blockquote { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.45; color: var(--espresso); font-style: italic; margin-bottom: 20px; }
+        .lp-quote-author { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+        .lp-quote-av { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--terra); background: var(--linen); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 600; color: var(--terra); }
+        .lp-quote-name { font-weight: 600; font-size: 0.96rem; color: var(--espresso); display: block; }
+        .lp-quote-role { font-size: 0.82rem; color: #999; }
+        .lp-result { background: var(--espresso); border-radius: 18px; padding: 34px 30px; color: #fff; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+        .lp-result-logo { height: 26px; width: auto; margin: 0 auto 16px; opacity: 0.92; }
+        .lp-result-jump { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; margin-bottom: 6px; }
+        .lp-result-jump .lp-from { color: rgba(255,255,255,0.55); }
+        .lp-result-jump .lp-arrow { color: var(--terra-light); margin: 0 6px; }
+        .lp-result-jump .lp-to { color: var(--gold); }
+        .lp-result p { font-size: 0.92rem; color: rgba(255,255,255,0.78); line-height: 1.5; margin-top: 4px; }
+
+        /* Pour qui (chips) */
+        .lp-forwhom { text-align: center; }
+        .lp-forwhom .lp-h2 { margin-bottom: 28px; }
+        .lp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 720px; margin: 0 auto; }
+        .lp-chip { background: var(--cream); border: 1px solid var(--line, #E3D9CE); border-radius: 999px; padding: 10px 20px; font-size: 0.98rem; font-weight: 500; color: var(--ink); }
+
+        /* CTA final */
+        .lp-final { background: var(--linen); text-align: center; }
+        .lp-final .lp-h2 { margin-bottom: 14px; }
+        .lp-final p { color: var(--zinc); font-size: 1.12rem; margin-bottom: 30px; }
+
+        /* Footer minimal */
+        .lp-footer { background: var(--espresso); color: rgba(255,255,255,0.6); padding: 40px 0; }
+        .lp-footer .lp-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+        .lp-footer .lp-logo { text-shadow: none; }
+        .lp-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .lp-footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+        .lp-footer-links a:hover { color: #fff; }
+        .lp-footer-copy { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+
+        /* Reveal au scroll */
+        .lp-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2,0.8,0.25,1); }
+        .lp-reveal.in { opacity: 1; transform: none; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 880px) {
+            .lp-pitch-grid { grid-template-columns: 1fr; gap: 36px; }
+            .lp-pitch-img { order: -1; }
+            .lp-benefits-grid { grid-template-columns: 1fr; gap: 34px; max-width: 420px; margin: 0 auto; }
+            .lp-proof-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 767px) {
+            .lp-section { padding: 60px 0; }
+            .lp-hero-content { padding: 120px 20px 70px; }
+            .lp-strip-inner { flex-direction: column; align-items: flex-start; gap: 12px; max-width: 320px; margin: 0 auto; }
+            .lp-quote blockquote { font-size: 1.15rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .lp-reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body class="lp-body">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WF8XLRSK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="lp-header">
+        <div class="lp-container">
+            <span class="lp-logo">ByOhana</span>
+            <span class="lp-header-tag">Aperçu offert</span>
+        </div>
+    </header>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="lp-hero">
+        <picture class="lp-hero-img">
+            <source media="(max-width: 767px)" srcset="assets/images/hero-bg-mobile.webp">
+            <img src="assets/images/hero-bg-desktop.webp" alt="Bastide d'exception au coucher du soleil" fetchpriority="high">
+        </picture>
+        <div class="lp-hero-overlay"></div>
+        <div class="lp-hero-content">
+            <span class="lp-eyebrow">Bastides · Mas · Lieux d'exception</span>
+            <h1 class="lp-h1">Vos hôtes paient pour l'exception — et ne pardonnent aucun détail.</h1>
+            <p class="lp-sub">Un guide d'accueil à l'image de votre lieu, qui protège vos 5&nbsp;étoiles. <strong>Recevez votre aperçu personnalisé, offert.</strong></p>
+            <a href="#" class="btn btn-primary btn-lg" data-lead-open>Recevoir mon aperçu offert</a>
+            <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-secondary lp-cta-alt" style="display:inline-block;margin-top:12px;">ou réserver un appel</a>
+            <span class="lp-trust">Offert · réponse sous 48&nbsp;h · sans engagement</span>
+        </div>
+    </section>
+
+    <!-- ==================== BANDE RÉASSURANCE ==================== -->
+    <section class="lp-strip">
+        <div class="lp-container lp-strip-inner">
+            <span class="lp-strip-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                Vos avis 5★ protégés
+            </span>
+            <span class="lp-strip-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Fini les questions à 23h
+            </span>
+            <span class="lp-strip-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                Un accueil à votre hauteur
+            </span>
+        </div>
+    </section>
+
+    <!-- ==================== PITCH (problème -> solution) ==================== -->
+    <section class="lp-section">
+        <div class="lp-container lp-pitch-grid">
+            <div class="lp-pitch-text lp-reveal">
+                <h2 class="lp-h2">Vos voyageurs jugent l'accueil avant la déco.</h2>
+                <p>Une clientèle d'exception remarque tout — et le moindre détail (Wi-Fi, clim, accès) finit dans les avis. ByOhana conçoit un <strong>guide d'accueil digital à l'image de votre lieu</strong> : vos hôtes trouvent tout, en plusieurs langues, en un scan. Vous protégez vos 5 étoiles, sans rien gérer.</p>
+            </div>
+            <div class="lp-pitch-img lp-reveal">
+                <img src="assets/images/cta-ipad.jpg" alt="Le guide d'accueil ByOhana affiché sur une tablette" loading="lazy" decoding="async">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BÉNÉFICES ==================== -->
+    <section class="lp-section lp-benefits">
+        <div class="lp-container">
+            <div class="lp-benefits-head lp-reveal">
+                <h2 class="lp-h2">Protégez votre réputation, sans lever le petit doigt.</h2>
+            </div>
+            <div class="lp-benefits-grid">
+                <div class="lp-benefit lp-reveal">
+                    <div class="lp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                    <h3>Plus aucune question sans réponse</h3>
+                    <p>Vos hôtes sont autonomes à toute heure. Plus de friction à l'arrivée, plus de mauvaise surprise dans les avis.</p>
+                </div>
+                <div class="lp-benefit lp-reveal">
+                    <div class="lp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
+                    <h3>Un accueil aussi soigné que votre lieu</h3>
+                    <p>Fini la dissonance entre une déco d'exception et un classeur plastifié. Votre standing, jusqu'au moindre détail.</p>
+                </div>
+                <div class="lp-benefit lp-reveal">
+                    <div class="lp-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+                    <h3>Vos hôtes, dans leur langue</h3>
+                    <p>Une clientèle internationale parfaitement autonome — zéro malentendu, zéro frustration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PREUVE ==================== -->
+    <section class="lp-section">
+        <div class="lp-container lp-proof-grid">
+            <blockquote class="lp-quote lp-reveal">
+                <div class="lp-stars">★★★★★</div>
+                <blockquote>« Mes voyageurs sont exigeants sur la déco. Là, l'interface est aussi belle que ma rénovation. Ça fait vraiment Service Palace. »</blockquote>
+                <div class="lp-quote-author">
+                    <div class="lp-quote-av">N</div>
+                    <div>
+                        <span class="lp-quote-name">Nellie</span>
+                        <span class="lp-quote-role">Villa — Côte d'Azur</span>
+                    </div>
+                </div>
+            </blockquote>
+            <div class="lp-result lp-reveal">
+                <img src="assets/images/airbnb-logo.png" alt="Airbnb" class="lp-result-logo">
+                <div class="lp-result-jump"><span class="lp-from">4,6</span><span class="lp-arrow">→</span><span class="lp-to">4,9</span> ★</div>
+                <p>La note de mon propre Airbnb, en 3 mois, grâce au guide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== POUR QUI ==================== -->
+    <section class="lp-section lp-forwhom">
+        <div class="lp-container lp-reveal">
+            <h2 class="lp-h2">Pensé pour les lieux à forte identité.</h2>
+            <div class="lp-chips">
+                <span class="lp-chip">Bastides</span>
+                <span class="lp-chip">Mas &amp; domaines</span>
+                <span class="lp-chip">Villas d'exception</span>
+                <span class="lp-chip">Lofts d'architecte</span>
+                <span class="lp-chip">Love rooms haut de gamme</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA FINAL ==================== -->
+    <section class="lp-section lp-final">
+        <div class="lp-container lp-reveal">
+            <h2 class="lp-h2">Un accueil à la hauteur de votre réputation.</h2>
+            <p>Recevez un aperçu personnalisé de votre guide — offert, sans engagement.</p>
+            <a href="#" class="btn btn-primary btn-lg" data-lead-open>Recevoir mon aperçu offert</a>
+            <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="btn btn-secondary lp-cta-alt" style="display:inline-block;margin-top:12px;">ou réserver un appel</a>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="lp-footer">
+        <div class="lp-container">
+            <span class="lp-logo">ByOhana</span>
+            <nav class="lp-footer-links">
+                <a href="mentions.html">Mentions légales</a>
+                <a href="mentions.html">Politique de confidentialité</a>
+                <a href="mailto:benjamin@entrepreneuraligne.fr">Contact</a>
+            </nav>
+            <span class="lp-footer-copy">© 2026 ByOhana</span>
+        </div>
+    </footer>
+
+    <!-- ==================== LEAD MODAL (Formspree) ==================== -->
+    <div class="lead-modal" id="leadModal" aria-hidden="true">
+        <div class="lead-modal-backdrop" data-lead-close></div>
+        <div class="lead-modal-card" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+            <button class="lead-modal-close" type="button" aria-label="Fermer" data-lead-close>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <div class="lead-form-wrap">
+                <span class="lead-modal-eyebrow">Offert · sans engagement</span>
+                <h3 class="lead-modal-title" id="leadModalTitle">Votre aperçu personnalisé</h3>
+                <p class="lead-modal-sub">Je vous montre concrètement ce que donnerait le guide de votre lieu.</p>
+
+                <form action="https://formspree.io/f/xeedwlna" method="POST" id="leadForm" class="lead-form">
+                    <input type="hidden" name="_subject" value="Nouveau lead ByOhana — aperçu (LP-B)">
+                    <input type="hidden" name="source" value="Landing B — réputation">
+                    <p class="lead-hp"><label>Ne remplissez pas ceci&nbsp;: <input name="_gotcha"></label></p>
+
+                    <div class="lead-field">
+                        <label for="lead-prenom">Prénom</label>
+                        <input type="text" id="lead-prenom" name="prenom" required autocomplete="given-name">
+                    </div>
+                    <div class="lead-field">
+                        <label for="lead-email">Email</label>
+                        <input type="email" id="lead-email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="lead-field">
+                        <label for="lead-lieu">Lien de votre lieu <span class="lead-opt">(facultatif)</span></label>
+                        <input type="url" id="lead-lieu" name="lien_lieu" placeholder="Airbnb, site, Instagram…">
+                    </div>
+
+                    <label class="lead-consent">
+                        <input type="checkbox" name="consentement" value="oui" required>
+                        <span>J'accepte de recevoir mon aperçu et des conseils occasionnels de ByOhana.</span>
+                    </label>
+
+                    <button type="submit" class="btn btn-primary btn-lg lead-submit">Recevoir mon aperçu</button>
+                    <span class="lead-reassurance">Réponse sous 48&nbsp;h · sans engagement</span>
+                </form>
+            </div>
+
+            <div class="lead-success">
+                <div class="lead-success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <h3 class="lead-modal-title">Merci<span id="leadSuccessName"></span>&nbsp;!</h3>
+                <p class="lead-modal-sub">Votre demande est bien reçue. Je prépare votre aperçu personnalisé et je vous l'envoie sous 48&nbsp;h.</p>
+                <button type="button" class="btn btn-secondary lead-success-close" data-lead-close>Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // ---- Lead modal ----
+            var leadModal = document.getElementById('leadModal');
+            if (leadModal) {
+                var leadCard = leadModal.querySelector('.lead-modal-card');
+                var leadForm = document.getElementById('leadForm');
+                var openLead = function (e) {
+                    if (e) e.preventDefault();
+                    leadModal.classList.add('is-open');
+                    leadModal.setAttribute('aria-hidden', 'false');
+                    document.body.style.overflow = 'hidden';
+                    var f = document.getElementById('lead-prenom');
+                    if (f) setTimeout(function () { f.focus(); }, 350);
+                };
+                var closeLead = function () {
+                    leadModal.classList.remove('is-open');
+                    leadModal.setAttribute('aria-hidden', 'true');
+                    document.body.style.overflow = '';
+                };
+                document.querySelectorAll('[data-lead-open]').forEach(function (b) { b.addEventListener('click', openLead); });
+                leadModal.querySelectorAll('[data-lead-close]').forEach(function (b) { b.addEventListener('click', closeLead); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && leadModal.classList.contains('is-open')) closeLead();
+                });
+                if (leadForm) {
+                    leadForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        var btn = leadForm.querySelector('.lead-submit');
+                        var onError = function () {
+                            if (btn) { btn.disabled = false; btn.textContent = 'Recevoir mon aperçu'; }
+                            alert("Oups, l'envoi a échoué. Réessayez, ou écrivez-moi à benjamin@entrepreneuraligne.fr");
+                        };
+                        if (btn) { btn.disabled = true; btn.textContent = 'Envoi…'; }
+                        fetch(leadForm.action, {
+                            method: 'POST',
+                            headers: { 'Accept': 'application/json' },
+                            body: new FormData(leadForm)
+                        }).then(function (r) {
+                            if (!r.ok) { onError(); return; }
+                            var u = window.OhanaTracking ? window.OhanaTracking.getUtms() : {};
+                            if (window.OhanaTracking) {
+                                window.OhanaTracking.push(Object.assign({ event: 'lead_submit_success', form_id: 'leadForm' }, window.OhanaTracking.utmEventFields(u)));
+                            }
+                            // Demande de démo : redirection vers /merci-demo en repassant les UTMs.
+                            var dest = window.OhanaTracking ? window.OhanaTracking.appendUtmsToUrl('/merci-demo.html', u) : '/merci-demo.html';
+                            setTimeout(function () { window.location.assign(dest); }, 600);
+                        }).catch(onError);
+                    });
+                }
+            }
+
+            // ---- Reveal au scroll ----
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (en) {
+                        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+                document.querySelectorAll('.lp-reveal').forEach(function (el) { io.observe(el); });
+            } else {
+                document.querySelectorAll('.lp-reveal').forEach(function (el) { el.classList.add('in'); });
+            }
+        })();
+    </script>
+</body>
+</html>
