@@ -85,6 +85,12 @@
             "name": "Création de livret d'accueil digital sur-mesure",
             "description": "Conception, design et mise en ligne d'un guide d'accueil digital à l'image de votre lieu, puis abonnement mensuel sans engagement (hébergement + mises à jour illimitées).",
             "priceCurrency": "EUR",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "priceCurrency": "EUR",
+              "minPrice": 590,
+              "description": "Création à partir de 590 €, puis abonnement mensuel à partir de 39 €/mois, sans engagement."
+            },
             "areaServed": { "@type": "Country", "name": "France" },
             "category": "Livret d'accueil digital"
           }
@@ -141,7 +147,7 @@
             { "@type": "Question", "name": "Et si je reçois un groupe ou un événement ?", "acceptedAnswer": { "@type": "Answer", "text": "Les infos pratiques — accès, parking, plan du lieu, horaires, qui contacter — restent accessibles à tous vos invités, pas seulement au réservataire. Un lieu, plusieurs vies." } },
             { "@type": "Question", "name": "Je n'ai pas le temps de gérer un nouvel outil.", "acceptedAnswer": { "@type": "Answer", "text": "Parfait : vous n'aurez rien à faire. On échange, vous m'envoyez vos infos, je crée tout. Vous validez, c'est en ligne. C'est du clé en main absolu, pas du bricolage." } },
             { "@type": "Question", "name": "Et si je veux modifier une info ?", "acceptedAnswer": { "@type": "Answer", "text": "C'est fait en quelques secondes. Code Wi-Fi, table du soir… vous modifiez (ou je le fais), et c'est à jour instantanément pour tous vos hôtes. Fini les réimpressions et les PDF obsolètes." } },
-            { "@type": "Question", "name": "Comment se passe le devis ?", "acceptedAnswer": { "@type": "Answer", "text": "Chaque guide est une création unique : le tarif dépend de votre lieu et de vos ambitions. On compte une création sur-mesure et un abonnement mensuel (hébergement + mises à jour illimitées). Le plus simple : on en parle 20 minutes, je vous fais une proposition adaptée, sans engagement." } },
+            { "@type": "Question", "name": "Comment se passe le devis ?", "acceptedAnswer": { "@type": "Answer", "text": "Chaque guide est une création unique : le tarif dépend de votre lieu et de vos ambitions. Comptez une création sur-mesure à partir de 590 €, puis un abonnement mensuel à partir de 39 €/mois (hébergement + mises à jour illimitées), sans engagement. Le plus simple : on en parle 20 minutes, je vous fais une proposition adaptée à votre lieu." } },
             { "@type": "Question", "name": "Pourquoi vous plutôt que StyQR ou un autre outil ?", "acceptedAnswer": { "@type": "Answer", "text": "Eux font du prêt-à-porter : templates, à configurer soi-même, support chatbot. Moi je fais de la haute couture : design unique, gestion clé en main, et une ligne directe avec moi. Je suis hôte moi-même : je connais vos enjeux de l'intérieur." } },
             { "@type": "Question", "name": "Combien de temps pour l'avoir ?", "acceptedAnswer": { "@type": "Answer", "text": "Comptez 5 à 10 jours : appel découverte, envoi des infos, création, validation. C'est rapide, car je m'occupe de tout." } },
             { "@type": "Question", "name": "Et si je veux arrêter ?", "acceptedAnswer": { "@type": "Answer", "text": "Aucun engagement de durée. L'abonnement est mensuel : vous pouvez l'interrompre à tout moment, sans justification. Votre guide reste actif jusqu'à la fin du mois en cours, et vos contenus sont conservés si vous revenez." } }
@@ -157,7 +163,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=2100">
+    <link rel="stylesheet" href="css/style.css?v=2200">
     
     <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
@@ -222,8 +228,8 @@
             </p>
             
             <div class="hero-cta fade-up">
-                <a href="#pricing" class="btn btn-primary btn-lg">
-                    Créer mon guide
+                <a href="#" class="btn btn-primary btn-lg" data-lead-open>
+                    Demander mon aperçu offert
                 </a>
                 <a href="#" class="btn btn-secondary btn-lg mobile-only-cta" id="openDemoHero">
                     Voir un exemple
@@ -600,7 +606,11 @@
 
                     <label class="lead-consent">
                         <input type="checkbox" name="consentement" value="oui" required>
-                        <span>J'accepte de recevoir mon aperçu et des conseils occasionnels de ByOhana.</span>
+                        <span>J'accepte d'être recontacté(e) pour recevoir mon aperçu personnalisé.</span>
+                    </label>
+                    <label class="lead-consent">
+                        <input type="checkbox" name="marketing" value="oui">
+                        <span>J'accepte de recevoir occasionnellement des conseils de ByOhana (facultatif).</span>
                     </label>
 
                     <button type="submit" class="btn btn-primary btn-lg lead-submit">Recevoir mon aperçu</button>
@@ -856,8 +866,7 @@
                     </h2>
 
                     <p class="cta-split-arg">
-                        Chaque guide est une pièce unique : le sur-mesure se chiffre sur-mesure.<br>
-                        Je vous propose une création adaptée à votre lieu et à vos ambitions.
+                        Chaque guide est une pièce unique : <strong>à partir de 590 € de création, puis 39 €/mois</strong> — sans engagement. Le tarif final dépend de votre lieu et de vos ambitions.
                         <span class="cta-split-highlight">On parle de votre projet ?</span>
                     </p>
 
@@ -991,8 +1000,8 @@
                         <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div class="faq-answer">
-                        <p>Chaque guide est une création unique : le tarif dépend de votre lieu et de vos ambitions. On compte une <strong>création sur-mesure</strong> et un <strong>abonnement mensuel</strong> (hébergement + mises à jour illimitées).<br><br>
-                        Le plus simple : on en parle 20 minutes, je vous fais une proposition adaptée — <strong>sans engagement</strong>.</p>
+                        <p>Chaque guide est une création unique : le tarif dépend de votre lieu et de vos ambitions. Comptez une <strong>création sur-mesure à partir de 590 €</strong>, puis un <strong>abonnement mensuel à partir de 39 €/mois</strong> (hébergement + mises à jour illimitées), <strong>sans engagement</strong>.<br><br>
+                        Le plus simple : on en parle 20 minutes, je vous fais une proposition adaptée à votre lieu.</p>
                     </div>
                 </div>
 
@@ -1051,8 +1060,8 @@
 
     <!-- Mobile Sticky CTA (hidden by default, shown via JS) -->
     <div class="mobile-sticky-cta" id="mobileStickyCtaBar">
-        <a href="https://cal.com/benjamin-poulet-deo6zz/15min" class="mobile-sticky-cta-btn">
-            Réserver un appel
+        <a href="#" class="mobile-sticky-cta-btn" data-lead-open>
+            Recevoir mon aperçu offert
         </a>
     </div>
 

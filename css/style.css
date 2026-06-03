@@ -4596,6 +4596,11 @@ button:focus-visible,
     color: var(--sienna-hover);
 }
 
+/* Boutons dans les pages légales / merci : garder le style bouton (pas le style "lien") */
+.legal-section a.btn { text-decoration: none; }
+.legal-section a.btn-primary,
+.legal-section a.btn-primary:hover { color: var(--white); }
+
 /* ==========================================
    SECONDARY CTA - "M'envoyer un message"
    ========================================== */
