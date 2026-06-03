@@ -93,8 +93,9 @@
     }
     var cal = calApi();
     if (!cal) { console.warn('[OhanaTracking] Cal embed pas charge — fallback navigation native.'); return false; }
-    var config = { layout: 'month_view', notes: utmString(u) }; // notes => les UTMs restent sur le booking
-    ALL_KEYS.forEach(function (k) { if (u[k]) config[k] = u[k]; });
+    var config = { layout: 'month_view' }; // plus de notes: => les UTMs ne s'affichent plus dans le champ visible "Additional notes"
+    ALL_KEYS.forEach(function (k) { if (u[k]) config[k] = u[k]; }); // tracking natif Cal (utm_source..utm_content)
+    config.metadata = utmEventFields(u); // objet plat {utm_source:'',..,gclid:'',fbclid:''} => remonte dans le payload webhook BOOKING_CREATED
     cal('modal', { calLink: CAL_LINK, config: config });
     window.dataLayer.push(Object.assign({ event: 'cal_popup_open' }, utmEventFields(u)));
     return true;
