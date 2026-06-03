@@ -34,15 +34,19 @@
     <meta property="og:title" content="ByOhana | L'Accueil Haute Couture de votre Lieu d'Exception">
     <meta property="og:description" content="Ne laissez plus un PDF trahir le standing de votre bastide. Un guide d'accueil digital sur-mesure, multilingue et clé en main, à la hauteur de votre lieu.">
     <meta property="og:image" content="https://byohana.fr/assets/images/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="682">
     <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="ByOhana — Un accueil à la hauteur de votre lieu">
+    <meta property="og:site_name" content="ByOhana">
+    <meta property="og:locale" content="fr_FR">
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ByOhana | L'Accueil Haute Couture de votre Lieu d'Exception">
     <meta name="twitter:description" content="Un accueil à la hauteur de votre lieu. Guides d'accueil digitaux sur-mesure pour bastides, mas et lieux à forte identité.">
     <meta name="twitter:image" content="https://byohana.fr/assets/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="ByOhana — Un accueil à la hauteur de votre lieu">
     
     <!-- JSON-LD Structured Data (SEO & GEO) -->
     <script type="application/ld+json">
@@ -53,62 +57,94 @@
           "@type": "ProfessionalService",
           "@id": "https://byohana.fr/#organization",
           "name": "ByOhana",
+          "alternateName": ["By Ohana", "Byohana"],
           "url": "https://byohana.fr/",
           "logo": "https://byohana.fr/assets/images/favicon.png",
-          "image": "https://byohana.fr/assets/images/benjamin-portrait.png",
-          "description": "Studio de création de livrets d'accueil digitaux sur-mesure pour les bastides, mas et lieux à forte identité.",
+          "image": "https://byohana.fr/assets/images/og-image.jpg",
+          "description": "Studio de création de livrets d'accueil digitaux sur-mesure pour les bastides, mas, domaines, villas et lofts d'exception. Web app multilingue, accessible par lien ou QR code, sans téléchargement, clé en main.",
+          "slogan": "Un accueil à la hauteur de votre lieu.",
+          "email": "benjamin@entrepreneuraligne.fr",
+          "priceRange": "€€",
+          "knowsAbout": ["Livret d'accueil digital", "Hospitalité haut de gamme", "Expérience voyageur", "Location saisonnière de luxe", "Conciergerie digitale"],
+          "areaServed": { "@type": "Country", "name": "France" },
           "founder": {
             "@type": "Person",
-            "name": "Benjamin",
-            "jobTitle": "Hôte & Fondateur de ByOhana"
+            "name": "Benjamin Poulet",
+            "jobTitle": "Hôte & Fondateur de ByOhana",
+            "knowsAbout": ["Hospitalité haut de gamme", "Expérience voyageur Airbnb"]
           },
           "address": {
             "@type": "PostalAddress",
+            "addressLocality": "Thionville",
+            "addressRegion": "Grand Est",
+            "postalCode": "57100",
             "addressCountry": "FR"
           },
-          "priceRange": "€€",
-          "offers": {
+          "makesOffer": {
             "@type": "Offer",
-            "name": "Création de Livret d'Accueil Sur-Mesure",
-            "description": "Service complet incluant design, configuration et mise en ligne de votre guide voyageur personnalisé."
+            "name": "Création de livret d'accueil digital sur-mesure",
+            "description": "Conception, design et mise en ligne d'un guide d'accueil digital à l'image de votre lieu, puis abonnement mensuel sans engagement (hébergement + mises à jour illimitées).",
+            "priceCurrency": "EUR",
+            "areaServed": { "@type": "Country", "name": "France" },
+            "category": "Livret d'accueil digital"
           }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://byohana.fr/#service",
+          "serviceType": "Création de livret d'accueil digital sur-mesure",
+          "provider": { "@id": "https://byohana.fr/#organization" },
+          "areaServed": { "@type": "Country", "name": "France" },
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Propriétaires de locations haut de gamme : bastides, mas, domaines, villas, lofts d'architecte, love rooms"
+          },
+          "description": "ByOhana conçoit pour les lieux à forte identité un livret d'accueil digital sur-mesure : Wi-Fi, accès, équipements, recommandations et services, accessibles d'un scan, en plusieurs langues, sans téléchargement."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://byohana.fr/#website",
+          "url": "https://byohana.fr/",
+          "name": "ByOhana",
+          "inLanguage": "fr-FR",
+          "publisher": { "@id": "https://byohana.fr/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://byohana.fr/#webpage",
+          "url": "https://byohana.fr/",
+          "name": "ByOhana | Livret d'Accueil Digital — Bastides & Lieux d'Exception",
+          "isPartOf": { "@id": "https://byohana.fr/#website" },
+          "about": { "@id": "https://byohana.fr/#organization" },
+          "inLanguage": "fr-FR",
+          "dateModified": "2026-06-03"
+        },
+        {
+          "@type": "HowTo",
+          "name": "Comment créer le livret d'accueil digital de votre lieu avec ByOhana",
+          "description": "Le processus ByOhana en trois temps, clé en main, en 5 à 10 jours.",
+          "totalTime": "P10D",
+          "step": [
+            { "@type": "HowToStep", "position": 1, "name": "On échange", "text": "Un appel pour comprendre votre lieu, son âme et vos hôtes." },
+            { "@type": "HowToStep", "position": 2, "name": "Je compose", "text": "Je crée votre guide sur-mesure, à vos couleurs — vous validez à chaque étape." },
+            { "@type": "HowToStep", "position": 3, "name": "Il prend vie", "text": "QR code, lien ou tablette murale, et je l'entretiens pour vous." }
+          ]
         },
         {
           "@type": "FAQPage",
           "@id": "https://byohana.fr/#faq",
           "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Faut-il télécharger une application ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Non. C'est une web app accessible en un instant via un lien ou un QR code, sans aucun téléchargement pour vos hôtes. Compatible mobile, tablette et ordinateur."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Le guide est-il multilingue ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Oui. Vos hôtes consultent le guide dans leur langue, automatiquement — idéal pour une clientèle internationale autonome."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Et si je veux modifier une info ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "C'est fait en quelques secondes. Code Wi-Fi, table du soir… vous modifiez (ou je le fais), et c'est à jour instantanément pour tous vos hôtes. Fini les réimpressions et les PDF obsolètes."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Et si je reçois un groupe ou un événement ?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Les infos pratiques — accès, parking, plan du lieu, horaires, qui contacter — restent accessibles à tous vos invités, pas seulement au réservataire. Un lieu, plusieurs vies."
-              }
-            }
+            { "@type": "Question", "name": "Faut-il télécharger une application ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. C'est une web app accessible en un instant via un lien ou un QR code, sans aucun téléchargement pour vos hôtes. Compatible mobile, tablette et ordinateur." } },
+            { "@type": "Question", "name": "Un livret papier ne suffit-il pas ?", "acceptedAnswer": { "@type": "Answer", "text": "Un classeur, c'est comme un menu sans photos : techniquement ça marche, mais personne n'a vraiment envie de le lire. Un guide digital est visuel, instantané, accessible sur le téléphone déjà en main. C'est aussi ce qui distingue un lieu d'exception aujourd'hui." } },
+            { "@type": "Question", "name": "Mon lieu est très spécifique, voire atypique. Ça marche ?", "acceptedAnswer": { "@type": "Answer", "text": "C'est justement la raison d'être du sur-mesure : votre guide épouse votre lieu, son âme et ses codes. Pas l'inverse. Un lieu unique mérite une attention unique." } },
+            { "@type": "Question", "name": "Le guide est-il multilingue ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Vos hôtes consultent le guide dans leur langue, automatiquement — idéal pour une clientèle internationale autonome." } },
+            { "@type": "Question", "name": "Et si je reçois un groupe ou un événement ?", "acceptedAnswer": { "@type": "Answer", "text": "Les infos pratiques — accès, parking, plan du lieu, horaires, qui contacter — restent accessibles à tous vos invités, pas seulement au réservataire. Un lieu, plusieurs vies." } },
+            { "@type": "Question", "name": "Je n'ai pas le temps de gérer un nouvel outil.", "acceptedAnswer": { "@type": "Answer", "text": "Parfait : vous n'aurez rien à faire. On échange, vous m'envoyez vos infos, je crée tout. Vous validez, c'est en ligne. C'est du clé en main absolu, pas du bricolage." } },
+            { "@type": "Question", "name": "Et si je veux modifier une info ?", "acceptedAnswer": { "@type": "Answer", "text": "C'est fait en quelques secondes. Code Wi-Fi, table du soir… vous modifiez (ou je le fais), et c'est à jour instantanément pour tous vos hôtes. Fini les réimpressions et les PDF obsolètes." } },
+            { "@type": "Question", "name": "Comment se passe le devis ?", "acceptedAnswer": { "@type": "Answer", "text": "Chaque guide est une création unique : le tarif dépend de votre lieu et de vos ambitions. On compte une création sur-mesure et un abonnement mensuel (hébergement + mises à jour illimitées). Le plus simple : on en parle 20 minutes, je vous fais une proposition adaptée, sans engagement." } },
+            { "@type": "Question", "name": "Pourquoi vous plutôt que StyQR ou un autre outil ?", "acceptedAnswer": { "@type": "Answer", "text": "Eux font du prêt-à-porter : templates, à configurer soi-même, support chatbot. Moi je fais de la haute couture : design unique, gestion clé en main, et une ligne directe avec moi. Je suis hôte moi-même : je connais vos enjeux de l'intérieur." } },
+            { "@type": "Question", "name": "Combien de temps pour l'avoir ?", "acceptedAnswer": { "@type": "Answer", "text": "Comptez 5 à 10 jours : appel découverte, envoi des infos, création, validation. C'est rapide, car je m'occupe de tout." } },
+            { "@type": "Question", "name": "Et si je veux arrêter ?", "acceptedAnswer": { "@type": "Answer", "text": "Aucun engagement de durée. L'abonnement est mensuel : vous pouvez l'interrompre à tout moment, sans justification. Votre guide reste actif jusqu'à la fin du mois en cours, et vos contenus sont conservés si vous revenez." } }
           ]
         }
       ]
@@ -121,7 +157,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?v=1022">
+    <link rel="stylesheet" href="css/style.css?v=2100">
     
     <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
@@ -1005,7 +1041,7 @@
             
             <nav class="footer-links">
                 <a href="mentions.html">Mentions légales</a>
-                <a href="#">Politique de confidentialité</a>
+                <a href="confidentialite.html">Politique de confidentialité</a>
                 <a href="mailto:benjamin@entrepreneuraligne.fr">Contact</a>
             </nav>
             

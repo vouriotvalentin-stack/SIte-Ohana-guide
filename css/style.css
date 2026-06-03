@@ -1,10 +1,9 @@
 /* ==========================================
-   Ohana Guide Design System
+   ByOhana Design System
    Based on Entrepreneur Aligné identity
    ========================================== */
 
-/* Google Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Raleway:wght@400;500;600&display=swap');
+/* Polices : chargées via <link> dans le <head> de chaque page (plus de @import render-blocking). */
 
 /* CSS Variables - Design Tokens */
 :root {
@@ -224,7 +223,7 @@ img {
     gap: 32px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1180px) {
     .nav {
         display: flex;
     }
@@ -274,7 +273,7 @@ img {
     padding: 8px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1180px) {
     .mobile-toggle {
         display: none;
     }
@@ -1144,6 +1143,19 @@ img {
     transition: text-decoration-color 0.2s;
 }
 .lead-softlink:hover { text-decoration-color: var(--terra); }
+
+/* CTA secondaire des landings sur le hero sombre : lisible (verre) et subordonné au CTA terracotta */
+.lp-hero .lp-cta-alt {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+.lp-hero .lp-cta-alt:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #fff;
+}
 
 @media (max-width: 767px) {
     .lead-band { padding: 64px 0; }
