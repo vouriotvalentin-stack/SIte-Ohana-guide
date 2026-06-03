@@ -155,10 +155,14 @@
     }
     </script>
     
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- LCP : préchargement de l'image hero (background CSS) -->
+    <link rel="preload" as="image" href="assets/images/hero-bg-desktop.webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+
+    <!-- Fonts (auto-hébergées) + préchargement des 2 fontes critiques (texte LCP) -->
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-600-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/raleway-400-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css?v=1">
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css?v=2200">
@@ -243,7 +247,7 @@
 
         <!-- Desktop QR Code (Aha! Moment) -->
         <div class="desktop-demo-qr">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://ohana-home.netlify.app" alt="QR code à scanner avec votre mobile pour tester un guide ByOhana" class="qr-code-img">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://ohana-home.netlify.app" alt="QR code à scanner avec votre mobile pour tester un guide ByOhana" class="qr-code-img" width="240" height="240" loading="lazy" decoding="async">
             <span class="qr-label">Testez l'Expérience</span>
             <span class="qr-sub">Scannez avec votre mobile</span>
         </div>
@@ -632,7 +636,7 @@
                 <span>Retour</span>
             </button>
             <div class="video-wrapper">
-                <video id="demoVideo" controls playsinline muted>
+                <video id="demoVideo" controls playsinline muted preload="metadata" poster="assets/images/demo-poster.jpg?v=1">
                     <source src="assets/video/demo.mp4" type="video/mp4">
                     Votre navigateur ne supporte pas la vidéo.
                 </video>
