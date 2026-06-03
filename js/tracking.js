@@ -96,6 +96,7 @@
     var config = { layout: 'month_view' }; // plus de notes: => les UTMs ne s'affichent plus dans le champ visible "Additional notes"
     ALL_KEYS.forEach(function (k) { if (u[k]) config[k] = u[k]; }); // tracking natif Cal (utm_source..utm_content)
     config.metadata = utmEventFields(u); // objet plat {utm_source:'',..,gclid:'',fbclid:''} => remonte dans le payload webhook BOOKING_CREATED
+    config.metadata.page_source = window.location.pathname; // LP ou le popup est ouvert (mappee vers la colonne Source Notion)
     cal('modal', { calLink: CAL_LINK, config: config });
     window.dataLayer.push(Object.assign({ event: 'cal_popup_open' }, utmEventFields(u)));
     return true;
