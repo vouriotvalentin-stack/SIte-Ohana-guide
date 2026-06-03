@@ -480,6 +480,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     const field = leadForm.querySelector('[name="' + k + '"]');
                     if (field) field.value = utms[k] || '';
                 });
+                // page_source = la page (LP) ou la demande est faite, pour distinguer les landing pages.
+                const pageSource = window.location.pathname;
+                const pageSourceField = leadForm.querySelector('[name="page_source"]');
+                if (pageSourceField) pageSourceField.value = pageSource;
                 // Normalise le lien du lieu : si l'utilisateur tape "bonjour.com" sans schema, on prefixe https://
                 const lieuField = leadForm.querySelector('[name="lien_lieu"]');
                 if (lieuField) {
